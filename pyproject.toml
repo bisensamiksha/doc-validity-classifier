@@ -1,0 +1,40 @@
+[project]
+name = "ai-doc-classifier"
+version = "0.1.0"
+description = "Classify ownership documents as valid or invalid from one image."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "joblib>=1.4",
+    "numpy>=2.4.6",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "pillow>=13.0.0",
+    "scikit-learn>=1.9.1",
+    "torch>=2.16.0",
+    "transformers>=5.27.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+ai-doc-classifier = "ai_doc_classifier.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -1,0 +1,59 @@
+# Config for the valid-or-invalid pipeline. Paths are relative to the repo root.
+# Private values (real column names, file locations) go in configs/valid.local.toml.
+# That file overrides single values and is gitignored.
+seed = 42
+workers = 6                    # processes for tabular features
+n_splits = 5
+data_version = "label sheet v3"
+
+[data]
+labels_xlsx = "data/labels.xlsx"
+train_sheet = "train"          # one row per training document, plus the test documents
+test_sheet = "test"            # one row per test document, with the incumbent's answer
+
+[data.columns]                 # column names in your sheets
+file = "file"
+folder = "folder"
+customer_id = "customer_id"
+document_id = "document_id"
+is_valid = "is_valid"          # human label: TRUE = valid, FALSE = invalid
+reason = "reason"              # optional free-text reason for the label
+incumbent_is_valid = "incumbent_is_valid"   # test sheet: answer of the check used today
+
+[data.folders]                 # values of the `folder` column
+train = "train"
+test = "test"
+
+[images]
+train_dir = "data/images/train"
+test_dir = "data/images/test"
+
+# Optional: predictions of a document-type classifier. Its `unknown` class is used as a
+# second baseline for "invalid". Remove this section to skip that comparison.
+[type_classifier]
+csv = "data/type_classifier_predictions.csv"
+file_column = "file"
+class_column = "predicted_class"
+unknown_class = "unknown"
+unknown_prob_column = "prob_unknown"
+
+[evaluate]
+c_grid = [0.1, 1.0]            # logistic-regression regularisation values to try
+
+[train]
+c = 0.1                        # regularisation of the saved model. Must be in c_grid.
+
+[finetune]
+epochs = 8
+batch = 16
+unfreeze_blocks = 4
+patience = 3
+lr_head = 1e-3
+lr_blocks = 3e-5
+weight_decay = 0.01
+
+[output]
+dir = "data/valid"
+
+[model]
+file = "models/dit_logreg.joblib"

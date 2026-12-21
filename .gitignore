@@ -1,0 +1,67 @@
+# Data: never commit datasets or real documents
+data/*
+!data/README.md
+
+# Model weights and artifacts
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.joblib
+*.pkl
+*.pickle
+*.h5
+*.bin
+models/
+artifacts/
+runs/
+mlruns/
+wandb/
+
+# Notebooks (not used, but never commit outputs or checkpoints)
+.ipynb_checkpoints/
+*.ipynb
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment and secrets
+.env
+.env.*
+.claude/settings.local.json
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Upload folder for Colab (contains real data)
+colab_upload/
+
+# Real label sheet and internal handover note (private)
+*.xlsx
+Project Handover_*.md
+
+
+# Private config overrides (real column names and file locations)
+configs/*.local.toml
+configs/_reg_*
+
+# Course material and private tooling. Kept on the author's laptop, not in the repo.
+notebooks/
+docs/notes/
+docs/slides/
+docs/course/
+docs/ai-use-log.md
+.local/

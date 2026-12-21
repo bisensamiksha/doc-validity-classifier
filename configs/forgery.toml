@@ -1,0 +1,40 @@
+# Config for the forgery study (spec 001). Paths are relative to the repo root.
+# Private values go in configs/forgery.local.toml (gitignored).
+seed = 42
+workers = 6                    # processes for tabular and tile features
+n_splits = 5
+data_version = "label sheet v1"
+
+[data]
+labels_xlsx = "data/labels.xlsx"
+labels_sheet = "labels"
+comparison_sheet = "comparison"   # test documents with the incumbent's answer
+
+[data.columns]
+file = "file"
+folder = "folder"
+customer_id = "customer_id"
+document_id = "document_id"
+reason = "reason"                 # why a document is valid or not
+incumbent_is_valid = "incumbent_is_valid"
+
+[data.reasons]                    # values of the reason column
+real = "real"
+forged = ["manipulated", "ai_generated"]
+
+[data.folders]
+train = "train"
+test = "test"
+
+[images]
+train_dir = "data/images/train"
+test_dir = "data/images/test"
+
+[seed_check]
+seeds = [42, 43, 44]              # fold seeds for the stability check of the best run
+
+[anomaly]
+epochs = 40
+
+[output]
+manifest = "data/forgery/manifest.csv"

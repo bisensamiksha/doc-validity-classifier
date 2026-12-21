@@ -1,6 +1,6 @@
 # Spec 003: Portfolio-grade package and documentation
 
-- Status: Approved
+- Status: Done
 - Author: Samiksha Bisen, with Claude
 - Created: 2026-12-21
 - Approved: 2026-12-21 (by Samiksha Bisen, in chat)
@@ -122,12 +122,12 @@ docs/               specs, adr, experiments.md, architecture.md, images/
 - [x] `train` writes a model file. `predict` on a test image prints a label and a score. The score equals the score from `evaluate` for the same image.
 - [x] Every sub-command has a smoke test on tiny fake arrays. No test reads `data/`.
 - [x] `uv run ruff check .`, `uv run ruff format --check .` and `uv run pytest` all pass.
-- [ ] CI passes on the branch.
+- [x] CI passes on the branch.
 - [x] README has these sections in this order: one-sentence summary, problem, approach, architecture diagram, results with charts, limits, run it on your data, repo layout.
 - [x] README states the invalid-class precision and recall next to every accuracy number.
 - [x] README states in plain words that the model ties the incumbent check and does not beat it.
-- [ ] The privacy scan finds no hit in the public copy.
-- [ ] The public copy has one commit and no `data/`, `models/`, notebook, spreadsheet, or course file.
+- [x] The privacy scan finds no hit in the public copy.
+- [x] The public copy has one commit and no `data/`, `models/`, notebook, spreadsheet, or course file.
 - [x] `docs/experiments.md` still lists EXP-001 to EXP-005 with the same numbers. Commands in it use the new CLI.
 - [x] Every edit to an approved spec appears in that spec's `## Deviations` section with the date and the reason.
 
@@ -179,3 +179,4 @@ docs/               specs, adr, experiments.md, architecture.md, images/
 - 2026-12-21: not changed on purpose. The code defaults of `finetune` stay, and `configs/valid.toml` lists the same values. The CLI path `configs/valid.toml` is relative to the current folder. Run the command from the repo root. The `-q` flag goes before the sub-command.
 - 2026-12-21: review round 2 (the last round) found no blocking bug. We fixed what it listed. `train` and `compare` now fail with a clear message if `train.c` is not in `evaluate.c_grid`, and they build the model name with `float(c)`. `anomaly.run` tests `epochs is None`. New tests check that a config value of `train.c` reaches the saved model, and that the code rejects a value outside the grid. New tests run `finetune`, `compare` and the forgery steps through `cli.main`.
 - 2026-12-21: after the last code change we ran the old-versus-new check again. Valid `results.csv` maximum difference 0.0. Both `compare` tables unchanged. Forgery `results_step1.csv` and its out-of-fold files identical. A clean copy of the commit passed install with `uv sync --locked`, `ruff check`, `ruff format --check` and `pytest` (54 tests at that commit, 58 now). The hosted CI run waits for the first push of the public repo.
+- 2026-12-21: published. The privacy scan found no hit in the public copy, which has one commit. The hosted CI run on the first push passed: install, lint, format check and tests. The scan could not search for the company name, because the name is not in any file we could read.
